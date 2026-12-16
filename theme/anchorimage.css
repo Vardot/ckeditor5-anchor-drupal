@@ -12,8 +12,8 @@
 	padding: 4px;
 	box-sizing: border-box;
 	border-radius: var(--ck-border-radius);
+}
 
-	& svg {
-		fill: currentColor;
-	}
+.ck.ck-anchor-image_icon svg {
+	fill: currentColor;
 }

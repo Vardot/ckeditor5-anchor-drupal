@@ -1,85 +1,54 @@
-const path = require('path');
-const webpack = require('webpack');
-const { styles, builds } = require('@ckeditor/ckeditor5-dev-utils');
+/**
+ * Builds build/anchor-drupal.js as a UMD bundle for Drupal 12.
+ *
+ * Every CKEditor 5 import resolves to the CKEDITOR UMD global that Drupal 12
+ * core ships, as core's own plugins do (core/modules/ckeditor5/webpack.config.js).
+ */
+const path = require('node:path');
 const TerserPlugin = require('terser-webpack-plugin');
 
-module.exports = [];
-
-const bc = {
+module.exports = {
   mode: 'production',
   optimization: {
     minimize: true,
     minimizer: [
       new TerserPlugin({
-        terserOptions: {
-          format: {
-            comments: false,
-          },
-        },
-        test: /\.js(\?.*)?$/i,
+        terserOptions: { format: { comments: false } },
         extractComments: false,
       }),
     ],
     moduleIds: 'named',
   },
-  entry: {
-    path: path.resolve(
-      __dirname,
-      './src',
-      'index.js'
-    ),
-  },
+  entry: path.resolve(__dirname, 'src', 'index.js'),
   output: {
-    path: path.resolve(__dirname, './build'),
-    filename: 'anchor.js',
-    library: ['CKEditor5', 'anchor'],
+    path: path.resolve(__dirname, 'build'),
+    filename: 'anchor-drupal.js',
+    library: ['CKEditor5', 'anchorDrupal'],
     libraryTarget: 'umd',
-    libraryExport: 'default',
+    globalObject: 'globalThis',
   },
-  plugins: [
-    // It is possible to require the ckeditor5-dll.manifest.json used in
-    // core/node_modules rather than having to install CKEditor 5 here.
-    // However, that requires knowing the location of that file relative to
-    // where your module code is located.
-    new webpack.DllReferencePlugin({
-      manifest: require('./node_modules/ckeditor5/build/ckeditor5-dll.manifest.json'), // eslint-disable-line global-require, import/no-unresolved
-      scope: 'ckeditor5/src',
-      name: 'CKEditor5.dll',
-    }),
+  externals: [
+    ({ request }, callback) => {
+      // CKEditor 5 styles are in core's ckeditor5.css already.
+      if (/^@ckeditor\/.+\.css$/.test(request)) {
+        return callback(null, 'var {}');
+      }
+      if (request === 'ckeditor5' || request.startsWith('ckeditor5/') || request.startsWith('@ckeditor/')) {
+        return callback(null, 'CKEDITOR');
+      }
+      return callback();
+    },
   ],
   module: {
     rules: [
+      { test: /\.svg$/, type: 'asset/source' },
       {
-        test: /\.svg$/, use: 'raw-loader',
-      },
-      {
-        test: /ckeditor5-[^/\\]+[/\\]theme[/\\].+\.css$/,
+        test: /\.css$/,
         use: [
-          {
-            loader: 'style-loader',
-            options: {
-              injectType: 'singletonStyleTag',
-              attributes: {
-                'data-cke': true
-              }
-            }
-          },
-          // 'css-loader',
-          // {
-          //   loader: 'postcss-loader',
-          //   options: {
-          //     postcssOptions: styles.getPostCssConfig( {
-          //       themeImporter: {
-          //         themePath: require.resolve( '@ckeditor/ckeditor5-theme-lark' )
-          //       },
-          //       minify: true
-          //     } )
-          //   }
-          // }
-        ]
-      }
+          { loader: 'style-loader', options: { injectType: 'singletonStyleTag', attributes: { 'data-cke': true } } },
+          'css-loader',
+        ],
+      },
     ],
   },
 };
-
-module.exports.push(bc);

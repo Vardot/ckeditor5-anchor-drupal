@@ -7,19 +7,19 @@
  * @module anchor/anchorui
  */
 
-import { Plugin } from 'ckeditor5/src/core';
-import { ClickObserver } from 'ckeditor5/src/engine';
+import {
+	Plugin,
+	ClickObserver,
+	ButtonView,
+	clickOutsideHandler,
+	ContextualBalloon,
+	CssTransitionDisablerMixin
+} from 'ckeditor5';
 import {
 	addAnchorProtocolIfApplicable,
 	isAnchorElement,
 	LINK_KEYSTROKE
 } from './utils';
-import {
-	ButtonView,
-	clickOutsideHandler,
-	ContextualBalloon,
-	CssTransitionDisablerMixin
-} from 'ckeditor5/src/ui';
 import AnchorFormView from './ui/anchorformview';
 import AnchorActionsView from './ui/anchoractionsview';
 import anchorIcon from '../theme/icons/anchor.svg';

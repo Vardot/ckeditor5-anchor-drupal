@@ -7,7 +7,7 @@
  * @module anchor/anchorimage
  */
 
-import { Plugin } from 'ckeditor5/src/core';
+import { Plugin } from 'ckeditor5';
 import { AnchorImageEditing } from './anchorimageediting';
 import { AnchorImageUI } from './anchorimageui';
 

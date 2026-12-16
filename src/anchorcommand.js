@@ -7,9 +7,13 @@
  * @module anchor/anchorcommand
  */
 
-import { Command } from 'ckeditor5/src/core';
-import { findAttributeRange } from 'ckeditor5/src/typing';
-import { Collection, first, toMap } from 'ckeditor5/src/utils';
+import {
+	Command,
+	findAttributeRange,
+	Collection,
+	first,
+	toMap
+} from 'ckeditor5';
 import AutomaticDecorators from './utils/automaticdecorators';
 import { isImageAllowed } from './utils';
 

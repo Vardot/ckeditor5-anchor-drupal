@@ -7,9 +7,7 @@
  * @module anchor/unanchorcommand
  */
 
-import { Command } from 'ckeditor5/src/core';
-import { findAttributeRange } from 'ckeditor5/src/typing';
-import { first } from 'ckeditor5/src/utils';
+import { Command, findAttributeRange, first } from 'ckeditor5';
 import { isImageAllowed } from './utils';
 
 /**
