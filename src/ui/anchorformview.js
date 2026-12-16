@@ -15,10 +15,12 @@ import {
 	submitHandler,
 	SwitchButtonView,
 	View,
-	ViewCollection
-} from 'ckeditor5/src/ui';
-import { FocusTracker, KeystrokeHandler } from 'ckeditor5/src/utils';
-import { IconCancel, IconCheck } from '@ckeditor/ckeditor5-icons';
+	ViewCollection,
+	FocusTracker,
+	KeystrokeHandler,
+	IconCancel,
+	IconCheck
+} from 'ckeditor5';
 import '../../theme/anchorform.css';
 import '@ckeditor/ckeditor5-ui/theme/components/responsive-form/responsiveform.css';
 

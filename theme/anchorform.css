@@ -3,43 +3,37 @@
  * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license
  */
 
-@import "@ckeditor/ckeditor5-ui/theme/mixins/_rwd.css";
-
 .ck.ck-anchor-form {
 	display: flex;
+}
 
-	& .ck-label {
-		display: none;
+.ck.ck-anchor-form .ck-label {
+	display: none;
+}
+
+@media screen and (max-width: 600px) {
+	.ck.ck-anchor-form {
+		flex-wrap: wrap;
 	}
 
-	@mixin ck-media-phone {
-		flex-wrap: wrap;
+	.ck.ck-anchor-form .ck-labeled-field-view {
+		flex-basis: 100%;
+	}
 
-		& .ck-labeled-field-view {
-			flex-basis: 100%;
-		}
-
-		& .ck-button {
-			flex-basis: 50%;
-		}
+	.ck.ck-anchor-form .ck-button {
+		flex-basis: 50%;
 	}
 }
 
-/*
- * Style anchor form differently when manual decorators are available.
- * See: https://github.com/ckeditor/ckeditor5-anchor/issues/186.
- */
 .ck.ck-anchor-form_layout-vertical {
 	display: block;
+}
 
-	/*
-	 * Whether the form is in the responsive mode or not, if there are decorator buttons
-	 * keep the top margin of action buttons medium.
-	 */
-	& .ck-button {
-		&.ck-button-save,
-		&.ck-button-cancel {
-			margin-top: var(--ck-spacing-medium);
-		}
-	}
+/*
+ * Whether the form is in the responsive mode or not, if there are decorator buttons
+ * keep the top margin of action buttons medium.
+ */
+.ck.ck-anchor-form_layout-vertical .ck-button.ck-button-save,
+.ck.ck-anchor-form_layout-vertical .ck-button.ck-button-cancel {
+	margin-top: var(--ck-spacing-medium);
 }

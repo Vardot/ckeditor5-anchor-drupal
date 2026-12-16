@@ -7,11 +7,17 @@
  * @module anchor/ui/anchoractionsview
  */
 
-import { ButtonView, FocusCycler, View, ViewCollection } from 'ckeditor5/src/ui';
-import { FocusTracker, KeystrokeHandler } from 'ckeditor5/src/utils';
+import {
+	ButtonView,
+	FocusCycler,
+	View,
+	ViewCollection,
+	FocusTracker,
+	KeystrokeHandler,
+	IconPencil
+} from 'ckeditor5';
 import unanchorIcon from '../../theme/icons/unanchor.svg';
 import linkIcon from '../../theme/icons/link.svg';
-import { IconPencil } from '@ckeditor/ckeditor5-icons';
 import '../../theme/anchoractions.css';
 import '@ckeditor/ckeditor5-ui/theme/components/responsive-form/responsiveform.css';
 

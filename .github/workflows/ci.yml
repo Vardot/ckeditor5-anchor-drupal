@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '24'
 
-      # `prepare` runs the DLL build (dll:build) as part of the install. The
+      # `prepare` runs the UMD build (webpack) as part of the install. The
       # committed build is removed first, so the check below proves a fresh one.
       - name: Install and build
         run: |

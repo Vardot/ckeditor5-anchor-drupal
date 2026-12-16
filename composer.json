@@ -20,8 +20,8 @@
     "Drupal"
   ],
   "require": {
-    "drupal/core": ">=10.5 || >=11.2"
+    "drupal/core": "^12"
   },
   "license": "MIT",
-  "version": "2.0.x-dev"
+  "version": "3.0.x-dev"
 }

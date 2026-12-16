@@ -7,16 +7,20 @@
  * @module anchor/anchorediting
  */
 
-import { Plugin } from 'ckeditor5/src/core';
-import { MouseObserver } from 'ckeditor5/src/engine';
-import { inlineHighlight, Input, TwoStepCaretMovement } from 'ckeditor5/src/typing';
-import { Clipboard } from 'ckeditor5/src/clipboard';
+import {
+	Plugin,
+	MouseObserver,
+	findAttributeRange,
+	inlineHighlight,
+	Input,
+	TwoStepCaretMovement,
+	keyCodes,
+	Clipboard,
+	viewToModelPositionOutsideModelElement
+} from 'ckeditor5';
 import AnchorCommand from './anchorcommand';
 import UnanchorCommand from './unanchorcommand';
 import ManualDecorator from './utils/manualdecorator';
-import findAttributeRange from '@ckeditor/ckeditor5-typing/src/utils/findattributerange';
-import { keyCodes } from '@ckeditor/ckeditor5-utils/src/keyboard';
-import { viewToModelPositionOutsideModelElement } from 'ckeditor5/src/widget';
 
 import {
 	createAnchorElement,
